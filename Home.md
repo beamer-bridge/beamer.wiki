@@ -2,6 +2,10 @@ Welcome to the raisync wiki!
 
 # Resources
 
+## Tokens
+
+- Optimism: https://github.com/ethereum-optimism/ethereum-optimism.github.io/blob/master/optimism.tokenlist.json
+
 ## L1-L2 communication
 
 - Arbitrum: https://developer.offchainlabs.com/docs/l1_l2_messages
