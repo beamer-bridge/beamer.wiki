@@ -29,4 +29,20 @@ one for each contract, and each event monitor has its own event fetcher, as can 
 Each pair `(EventFetcher, ContractEventMonitor)` works independently of the other, allowing for very different
 speeds between the L2 chains.
 
+`EventProcessor` implements the Raisync protocol logic. It receives events from event monitors and stores them
+into a list. It is important to note that events are not separated based on the chain they came from -- all
+events are stored in a single list, in the order they arrived, regardless of the originating chain.
 
+(Implementation detail: each event object (an instance of a type from `raisync.events`) has a `chain_id` attribute that can be used
+to identify the chain that event came from.)
+
+The thread of `EventProcessor` will typically sleep until something interesting happens. Delivery of
+fresh events by one or both of the contract event monitors is just such a case, which triggers the following:
+
+ 1. processing events
+ 2. processing requests
+
+The first part, processing events, consists of going through the list of all events and trying to
+create new requests or modify the state of the corresponding requests. That process might not always
+succeed for every event. Consider, for example, the case where a `RequestFilled` was received from L2b,
+but the corresponding `RequestCreated` had not been seen. 
