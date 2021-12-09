@@ -23,8 +23,9 @@ by the contract event monitor, which runs inside a thread, it won't block the en
 if a JSON-RPC server is very slow or the connection is otherwise unreliable, the node as a whole will remain
 responsive.
 
-
-
+As can be seen from the figure above, a single node has 2 pairs of (`EventFetcher`, `ContractEventMonitor`),
+one pair for each of the L2 chains. Each pair works independently of the other, allowing for very different
+speeds between the L2 chains.
 
 
 
