@@ -23,7 +23,7 @@ by the contract event monitor, which runs inside a thread, it won't block the en
 if a JSON-RPC server is very slow or the connection is otherwise unreliable, the node as a whole will remain
 responsive.
 
-With the current contract implementation, we have one contract, `RequestManager` deployed on the source chain (L2a),
+With the current contract implementation, we have one contract, `RequestManager`, deployed on the source chain (L2a),
 and one contract, `FillManager`, deployed on the target chain (L2b). Therefore we have two event monitors,
 one for each contract, and each event monitor has its own event fetcher, as can be seen in the figure above.
 Each pair `(EventFetcher, ContractEventMonitor)` works independently of the other, allowing for very different
