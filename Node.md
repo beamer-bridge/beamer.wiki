@@ -14,6 +14,9 @@ In order to satisfy above requirements, we opted for a simple thread-based appro
 components that could potentially block into their own threads. In particular, these are `ContractEventMonitor`
 and `EventProcessor`.
 
+
+### ContractEventMonitor
+
 `ContractEventMonitor` listens for blockchain events emitted by a given contract, decodes the events into
 an internal event representation (event types in `raisync.events`) and forwards decoded events to the
 `EventProcessor`. The event monitor does not query the JSON-RPC server for events directly. Rather, it
@@ -28,6 +31,9 @@ and one contract, `FillManager`, deployed on the target chain (L2b). Therefore w
 one for each contract, and each event monitor has its own event fetcher, as can be seen in the figure above.
 Each pair `(EventFetcher, ContractEventMonitor)` works independently of the other, allowing for very different
 speeds between the L2 chains.
+
+
+### EventProcessor
 
 `EventProcessor` implements the Raisync protocol logic. It receives events from event monitors and stores them
 into a list. It is important to note that events are not separated based on the chain they came from -- all
