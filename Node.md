@@ -1,5 +1,3 @@
-## Notes on node implementation
-
 ### Basic requirements
 - The node must not block in any way. That is, it must not happen that the node is stuck endlessly waiting on any
   operation, regardless of reasons. Typical common issues here are a slow RPC server and a slow/unstable network.
