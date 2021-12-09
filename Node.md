@@ -50,8 +50,8 @@ fresh events by one or both of the contract event monitors is just such a case, 
 
 The first part, processing events, consists of going through the list of all events and trying to
 create new requests or modify the state of the corresponding requests. That process might not always
-succeed for every event. Consider, for example, the case where a `RequestFilled` was received from L2b,
-but the corresponding `RequestCreated` had not been seen yet. In that case, the `RequestFilled` will simply
+succeed for every event. Consider, for example, the case where a `RequestFilled` event was received from L2b,
+but the corresponding `RequestCreated` event had not been seen yet. In that case, the `RequestFilled` event will simply
 be left as-is and will be retained in the event list. All events that have been successfully handled will
 be dropped from the event list.
 
