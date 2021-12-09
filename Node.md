@@ -10,3 +10,4 @@
 
 ### Current node architecture
 
+[[images/raisync-node-architecture.png]]
