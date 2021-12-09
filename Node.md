@@ -59,7 +59,7 @@ Successfully handling an event typically means modifying the state of the `Reque
 to the event. To that end, `EventProcessor` makes use of `RequestTracker` facilities to keep track of, and acces
 all requests. The request state is, unsurprisingly, kept on the `Request` object itself.
 
-The second part, processing requests, consists of going through the all requests and checking whether
+The second part, processing requests, consists of going through all requests and checking whether
 there is an action that needs to be done. For example, if a pending request is encountered, the event
 processor may issue a `fillRequest` transaction. Similarly, if a filled request is encountered and it
 was our node that filled it, the event processor may issue a `withdraw` transaction. Here again the request
