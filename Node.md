@@ -55,9 +55,9 @@ but the corresponding `RequestCreated` event had not been seen yet. In that case
 be left as-is and will be retained in the event list. All events that have been successfully handled will
 be dropped from the event list.
 
-Successfully handling an event typically means modifying a state of the `Request` instance corresponding
-to the event. To that end, `EventProcessor` makes use of `RequestTracker` facilities to keep track of all
-requests and their claims. The request state is, unsurprisingly, kept on the `Request` object itself.
+Successfully handling an event typically means modifying the state of the `Request` instance corresponding
+to the event. To that end, `EventProcessor` makes use of `RequestTracker` facilities to keep track of, and acces
+all requests. The request state is, unsurprisingly, kept on the `Request` object itself.
 
 The second part, processing requests, consists of going through the all requests and checking whether
 there is an action that needs to be done. For example, if a pending request is encountered, the event
