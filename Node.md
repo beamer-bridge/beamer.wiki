@@ -8,3 +8,5 @@
   claims, challenges etc.
 - The node should avoid serializing anything to non-volatile storage.
 
+### Current node architecture
+
