@@ -39,7 +39,7 @@ speeds between the L2 chains.
 into a list. It is important to note that events are not separated based on the chain they came from -- all
 events are stored in a single list, in the order they arrived, regardless of the originating chain.
 
-(Implementation detail: each event object (an instance of a type from `raisync.events`) has a `chain_id` attribute that can be used
+(Implementation detail: each event object, an instance of an event type from `raisync.events`, has a `chain_id` attribute that can be used
 to identify the chain that event came from.)
 
 The thread of `EventProcessor` will typically sleep until something interesting happens. Delivery of
