@@ -68,7 +68,7 @@ tracker is used to access the requests.
 ### Request
 
 The `Request` object holds the information about a submitted request and the associated state, including any claims that were made.
-The state machine is the depicted by the following figure.
+The state machine is depicted by the following figure.
 
 [[images/request-state-machine.png]]
 
