@@ -64,3 +64,11 @@ there is an action that needs to be done. For example, if a pending request is e
 processor may issue a `fillRequest` transaction. Similarly, if a filled request is encountered and it
 was our node that filled it, the event processor may issue a `withdraw` transaction. Here again the request
 tracker is used to access the requests.
+
+### Request
+
+The `Request` object holds the information about a submitted request and the associated state, including any claims that were made.
+The state machine is the depicted by the following figure.
+
+[[Request state machine][images/request-state-machine.png]]
+
