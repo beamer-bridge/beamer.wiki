@@ -99,7 +99,7 @@ New event list:
 Once an iteration completes without making any changes to the state, the processing of events is considered done.
 In other words, a new iteration over the event list will start only if there were changes in the previous iteration.
 This is because those changes could have enabled processing of other events in the list. But once there are no changes
-possible and the event list cannot be reduced further, the event processor moves to the next, second part.
+possible and the event list cannot be reduced further, the event processor moves on to the next, second part.
 
 The second part, processing requests, consists of going through all requests and checking whether
 there is an action that needs to be done. For example, if a pending request is encountered, the event
