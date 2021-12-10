@@ -78,7 +78,8 @@ Iteration 0
 Event list                                                           Action
 [(RequestFilled), RequestCreated, ClaimCreated]                      request does not exist, ignore
 [RequestFilled, (RequestCreated), ClaimCreated]                      create a new request
-[RequestFilled, RequestCreated, (ClaimCreated)]                      request with the given ID exists, but is in state pending, cannot claim
+[RequestFilled, RequestCreated, (ClaimCreated)]                      request with the given ID exists, 
+                                                                     but is in state pending, cannot claim
 
 New event list:
 [RequestFilled, ClaimCreated]
