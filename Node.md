@@ -59,6 +59,43 @@ Successfully handling an event typically means modifying the state of the `Reque
 to the event. To that end, `EventProcessor` makes use of `RequestTracker` facilities to keep track of, and acces
 all requests. The request state is, unsurprisingly, kept on the `Request` object itself.
 
+An important thing to note is that processing events may consist of multiple _iterations_, meaning, one may
+need to iterate over the list of events to process more than once. To see why that is the case,
+consider the following list of events:
+
+  `[RequestFilled, RequestCreated, ClaimCreated]`
+
+One can see that the `RequestFilled` arrived first, before the `RequestCreated`, which it depends on.
+That can happen since `RequestFilled` is emitted on L2b, and `RequestCreated` is emitted on L2a. With different
+blockchain speeds, network speeds and JSON-RPC speeds, one could even say that such a situation might not be rare.
+Obviously, the `RequestFilled` event cannot be processed because the corresponding `Request` has not been
+created yet. So in the first iteration, the event processor skips the `RequestFilled` and processes
+the `RequestCreated` event:
+
+```
+Iteration 0
+-----------
+Event list                                                           Action
+[(RequestFilled), RequestCreated, ClaimCreated]                      request does not exist, ignore
+[RequestFilled, (RequestCreated), ClaimCreated]                      create a new request
+[RequestFilled, RequestCreated, (ClaimCreated)]                      request with the given ID exists, but is in state pending, cannot claim
+
+New event list:
+[RequestFilled, ClaimCreated]
+```
+
+The second iteration looks like this:
+```
+Iteration 1
+-----------
+Event list                                                           Action
+[(RequestFilled), ClaimCreated]                                      mark the request as filled
+[RequestFilled, (ClaimCreated)]                                      mark the request as claimed
+
+New event list:
+[]
+```
+
 The second part, processing requests, consists of going through all requests and checking whether
 there is an action that needs to be done. For example, if a pending request is encountered, the event
 processor may issue a `fillRequest` transaction. Similarly, if a filled request is encountered and it
