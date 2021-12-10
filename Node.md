@@ -72,3 +72,11 @@ The state machine is the depicted by the following figure.
 
 [[images/request-state-machine.png]]
 
+The state machine uses the [python-statemachine](https://python-statemachine.readthedocs.io/en/latest/readme.html)
+Python package to declare states and transitions. Auto-generated transition methods like `fill` or `claim` are then
+used by the event process to update request state. This approach also ensures that only valid transitions are possible.
+
+
+
+
+
