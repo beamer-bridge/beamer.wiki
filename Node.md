@@ -76,6 +76,14 @@ The state machine uses the [python-statemachine](https://python-statemachine.rea
 Python package to declare states and transitions. Auto-generated transition methods like `fill` or `claim` are then
 used by the event process to update request state. This approach also ensures that only valid transitions are possible.
 
+Request states mostly correspond to contract events, except for `pending` and `filled-unconfirmed` states.
+A request is in the initial state `pending` immediately after it is created. If a `RequestFilled` event is
+received, the request will move to the state `filled`. The process goes similarly for the `claimed` and `withdrawn` states,
+i.e. those states are entered when the corresponding blockchain events are processed.
+
+The `filled-unconfirmed` state is an intermediate state that is used to mark requests that our node has filled,
+but the corresponding `RequestFilled` events have not been received yet. This is to avoid filling the same requests
+more than once. Once the corresponding `RequestFilled` events arrive, the requests will proceed to state `filled`.
 
 
 
