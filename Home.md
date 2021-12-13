@@ -2,6 +2,8 @@ Welcome to the raisync wiki!
 
 # Resources
 
+[The Raisync hackmd text](https://hackmd.io/ngIZd2frTSaDBPYePfopLA?both)
+
 ## Tokens
 
 - Optimism: https://github.com/ethereum-optimism/ethereum-optimism.github.io/blob/master/optimism.tokenlist.json
