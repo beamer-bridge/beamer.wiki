@@ -37,7 +37,7 @@ Current proposed values are
 ### claimPeriod
 `claimPeriod` defines the period until a claim is considered to be finalized and cannot be challenged anymore. If not challenged, an expired claim entitles the claimer to withdraw the funds from the underlying request. The amount can only be withdrawn once. Note, that it is technically possible that there are multiple valid claims by different claimers. This case would only happen if false claims are not challenged which comes from protocol violation.
 
-### Rationales
+#### Rationales
 
 The minimum claim period must ensure that at least one honest challenger is able to challenge a false claim before it expires. Practical influencing factors also include experienced downtimes of existing roll ups. Experienced downtimes were as high as 17 hours.
 
