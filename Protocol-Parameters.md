@@ -1,1 +1,74 @@
 Here you will find important protocol parameters and rationales about the chosen values.
+
+Last Update: 07/Feb/2022
+
+
+## Contract Parameters
+
+### claimStake
+The parameter `claimStake` describes the amount of funds denominated in ETH that a claimer has to stake upon each request. For each claim the claimer must send the claimStake. In case of misbehavior, which is not having fulfilled the claim as stated, the claimer risks to lose his stake.
+If following the protocol, an honest claimer will always be able to withdraw at least the stake after the claim expired.
+
+#### Rationales
+`X = k * avg_gp_l2a * [max(gas cost of a challenge, gas cost of claim) + gas cost withdraw]`
+
+```
+X: Initial claim stake
+k: Reward parameter to incentivize interacting with the protocol (challenge on false claims).
+avg_gp_l2a: Some average gas price over a period of time of source roll up where claim and challenge happens
+```
+
+A lower boundary can be defined as the minimum value to cover the cost of challenging. Otherwise there would be no financial incentive to secure the protocol. This would happen with `k<=1`.
+
+The higher `k` is chosen the more capital an honest claimer must lock for the period `claimPeriod`. This can be reflected in opportunity costs for each LP. This being said, the higher the chosen `k` the higher the opportunity cost for the LP. For a sustainable business model, each LP would reflect those costs in the fees he charges. The protocol costs for the end user would increase.
+
+#### Proposed Values
+Current proposed values are
+
+`k = 1.3` 
+-> A minimum of 30% reward for each challenger based on average gas prices, if the claim is false.
+
+`avg_gp_l2a`  
+
+`gas cost of a challenge`  
+
+`gas cost withdraw`
+
+### claimPeriod
+`claimPeriod` defines the period until a claim is considered to be finalized and cannot be challenged anymore. If not challenged, an expired claim entitles the claimer to withdraw the funds from the underlying request. The amount can only be withdrawn once. Note, that it is technically possible that there are multiple valid claims by different claimers. This case would only happen if false claims are not challenged which comes from protocol violation.
+
+### Rationales
+
+The minimum claim period must ensure that at least one honest challenger is able to challenge a false claim before it expires. Practical influencing factors also include experienced downtimes of existing roll ups. Experienced downtimes were as high as 17 hours.
+
+As described above, a higher claim period increases the opportunity costs for honest claimers. 
+
+#### Proposed Values
+`X = 1 Day`
+
+## challengePeriod
+The challengePeriod describes the minimum time a challenge game is open. This value depends on the finalization parameter of the target rollup and thus may differ for each roll up instance. The challenge game might be open longer than the callenge period defines. 
+
+### Rationales
+
+`X = finalization[l2b] + c`
+
+Once a claim is challenged, it must be possible to resolve the dispute via L1 resolution. In order to fulfill this requirement, the challengePeriod must be higher than the finalization parameter of the target roll up instance. For optimistic roll ups this value is typically defined as 7 days but this might change in the future and differ for each roll up implementation.
+The reason behind this is that the L1 resolver contract only sees fills on the target roll up after the finalization period is over. That each challenged claim can be L1 resolved is a hard requirement. Otherwise, a challenge could be won by placing enough stake in the challenge. This would limit the set of challengers which are able to participate in the challenge game.
+
+Additionally, the challengePeriod must include a time buffer after the finalization of the target roll up happened. It avoids race conditions . The rationale for choosing `c` can be derived from `claimPeriod`.
+
+#### Proposed Values
+`finalization[l2b] = 7 days for all l2bs`
+`c = 1 Day`
+-> `challengePeriod = 8 Days`
+
+       
+## challengePeriodExtension
+
+
+
+Expiration time
+
+
+### Default Strategy
