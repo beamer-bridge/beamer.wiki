@@ -46,10 +46,10 @@ As described above, a higher claim period increases the opportunity costs for ho
 #### Proposed Values
 `X = 1 Day`
 
-## challengePeriod
+### challengePeriod
 The challengePeriod describes the minimum time a challenge game is open. This value depends on the finalization parameter of the target rollup and thus may differ for each roll up instance. The challenge game might be open longer than the callenge period defines. 
 
-### Rationales
+#### Rationales
 
 `X = finalization[l2b] + c`
 
@@ -64,11 +64,11 @@ Additionally, the challengePeriod must include a time buffer after the finalizat
 -> `challengePeriod = 8 Days`
 
        
-## challengePeriodExtension
+### challengePeriodExtension
 
 
 
-Expiration time
+### Expiration time
 
 
-### Default Strategy
+## Default Strategy
