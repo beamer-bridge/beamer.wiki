@@ -2,6 +2,16 @@ Here you will find important protocol parameters and rationales about the chosen
 
 Last Update: 07/Feb/2022
 
+## Summary
+```
+claimStake = 
+claimPeriod = 1 day
+challengePeriod = finalizationTime[l2b] + 1 day
+challengePeriodExtension = 1 day
+minValidityPeriod = 5 minutes
+maxValidityPeriod = 52 weeks
+```
+
 
 ## Contract Parameters
 
