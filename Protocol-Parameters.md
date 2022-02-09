@@ -2,7 +2,10 @@ Here you will find important protocol parameters and rationales about the chosen
 
 Last Update: 07/Feb/2022
 
-## Summary
+
+
+## Contract Parameters
+### Summary
 ```
 claimStake = 
 claimPeriod = 1 day
@@ -11,9 +14,6 @@ challengePeriodExtension = 1 day
 minValidityPeriod = 5 minutes
 maxValidityPeriod = 52 weeks
 ```
-
-
-## Contract Parameters
 
 ### claimStake
 The parameter `claimStake` describes the amount of funds denominated in ETH that a claimer has to stake upon each request. For each claim the claimer must send the claimStake. In case of misbehavior, which is not having fulfilled the claim as stated, the claimer risks to lose his stake.
