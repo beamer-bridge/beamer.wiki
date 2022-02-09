@@ -65,10 +65,29 @@ Additionally, the challengePeriod must include a time buffer after the finalizat
 
        
 ### challengePeriodExtension
+`challengePeriodExtension` defines the value for which the challenge period should be extended after an event (challenge or counter challenge) happened. Each opponent should always have the time to react in the challenge game, thus there must be enough time left for him to do so.
+
+#### Rationales
+To decide on the value we can refer to the same rationales as for `claimPeriod`. Note that the calculation for the new finalization of the current challenge is calculated as such
+`X = max(current challenge end, time.now() + challengePeriodExtension)`
+This is necessary to ensure that there is at least `challengePeriodExtension` for the participant to react but it might be possible that there is even more time left. This comes from the initial `challengePeriod` value which depends on the finalization period of the target roll up.
+
+#### Proposed Value
+`challengePeriod = claimPeriod = 1 Day`
 
 
 
 ### Expiration time
+Each request will have an expiration time set after which if not claimed the user is able to withdraw the funds back. This mechanism ensures that no funds will be locked forever if none wants or is able to fill the request.
+
+#### Rationales
+In order to prevent (accidental) misbehavior by the user, we can restrict expiration times by lower and upper boundaries. Each LP has to decide within its own strategy how to react on certain expiration times.
+While setting a very low expiration time most likely leads to not being fulfilled by any LP, an upper boundary ensures that funds can be withdrawn eventually.
+With the current setup of fixed fees and a race between LPs we introduce a safety net for LPs to ensure that there is enough time to register a claim of a filled request **before** it expires.
+
+#### Proposed Values
+`minValidityPeriod = 5 minutes`
+`maxValidityPeriod = 52 weeks`
 
 
 ## Default Strategy
