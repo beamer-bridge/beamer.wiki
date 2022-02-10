@@ -63,10 +63,10 @@ The challengePeriod describes the minimum time a challenge game is open. This va
 
 `X = finalization[l2b] + c`
 
-Once a claim is challenged, it must be possible to resolve the dispute via L1 resolution. In order to fulfill this requirement, the challengePeriod must be higher than the finalization parameter of the target rollup instance. For optimistic rollups this value is typically defined as 7 days but this might change in the future and differ for each rollup implementation.
+Once a claim is challenged, it must be possible to resolve the dispute via L1 resolution. In order to fulfill this requirement, the `challengePeriod` must be higher than the finalization parameter of the target rollup instance. For optimistic rollups this value is typically defined as 7 days but this might change in the future and differ for each rollup implementation.
 The reason behind this is that the L1 resolver contract only sees fills on the target rollup after the finalization period is over. That each challenged claim can be L1 resolved is a hard requirement. Otherwise, a challenge could be won by placing enough stake in the challenge. This would limit the set of challengers which are able to participate in the challenge game.
 
-Additionally, the challengePeriod must include a time buffer after the finalization of the target rollup happened. It avoids race conditions . The rationale for choosing `c` can be derived from `claimPeriod`.
+Additionally, the `challengePeriod` must include a time buffer `c` after the finalization of the target rollup happened. It avoids race conditions. After the finalization period of the target rollup is reached, L1 resolution is possible. There must be enough time to actually execute L1 resolution before the `challengePeriod` ends. This time is reflected in `c`. The rationale for choosing the exact value can be derived from `claimPeriod`.
 
 #### Proposed Values
 `finalization[l2b] = 7 days for all l2bs`
