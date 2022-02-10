@@ -57,7 +57,7 @@ As described above, a higher claim period increases the opportunity costs for ho
 `X = 1 Day`
 
 ### challengePeriod
-The challengePeriod describes the minimum time a challenge game is open. This value depends on the finalization parameter of the target rollup and thus may differ for each rollup instance. The challenge game might be open longer than the callenge period defines. 
+The challengePeriod describes the minimum time a challenge game is open. This value depends on the finalization parameter of the target rollup and thus may differ for each rollup instance. The challenge game might be open longer than the challenge period defines. 
 
 #### Rationales
 
