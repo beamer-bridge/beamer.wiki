@@ -25,7 +25,7 @@ If following the protocol, an honest claimer will always be able to withdraw at 
 ```
 X: Initial claim stake
 k: Reward parameter to incentivize interacting with the protocol (challenge on false claims).
-avg_gp_l2a: Some average gas price over a period of time of source roll up where claim and challenge happens
+avg_gp_l2a: Some average gas price over a period of time of source rollup where claim and challenge happens
 ```
 
 A lower boundary can be defined as the minimum value to cover the cost of challenging. Otherwise there would be no financial incentive to secure the protocol. This would happen with `k<=1`.
@@ -49,7 +49,7 @@ Current proposed values are
 
 #### Rationales
 
-The minimum claim period must ensure that at least one honest challenger is able to challenge a false claim before it expires. Practical influencing factors also include experienced downtimes of existing roll ups. Experienced downtimes were as high as 17 hours.
+The minimum claim period must ensure that at least one honest challenger is able to challenge a false claim before it expires. Practical influencing factors also include experienced downtimes of existing rollups. Experienced downtimes were as high as 17 hours.
 
 As described above, a higher claim period increases the opportunity costs for honest claimers. 
 
@@ -57,16 +57,16 @@ As described above, a higher claim period increases the opportunity costs for ho
 `X = 1 Day`
 
 ### challengePeriod
-The challengePeriod describes the minimum time a challenge game is open. This value depends on the finalization parameter of the target rollup and thus may differ for each roll up instance. The challenge game might be open longer than the callenge period defines. 
+The challengePeriod describes the minimum time a challenge game is open. This value depends on the finalization parameter of the target rollup and thus may differ for each rollup instance. The challenge game might be open longer than the callenge period defines. 
 
 #### Rationales
 
 `X = finalization[l2b] + c`
 
-Once a claim is challenged, it must be possible to resolve the dispute via L1 resolution. In order to fulfill this requirement, the challengePeriod must be higher than the finalization parameter of the target roll up instance. For optimistic roll ups this value is typically defined as 7 days but this might change in the future and differ for each roll up implementation.
-The reason behind this is that the L1 resolver contract only sees fills on the target roll up after the finalization period is over. That each challenged claim can be L1 resolved is a hard requirement. Otherwise, a challenge could be won by placing enough stake in the challenge. This would limit the set of challengers which are able to participate in the challenge game.
+Once a claim is challenged, it must be possible to resolve the dispute via L1 resolution. In order to fulfill this requirement, the challengePeriod must be higher than the finalization parameter of the target rollup instance. For optimistic rollups this value is typically defined as 7 days but this might change in the future and differ for each rollup implementation.
+The reason behind this is that the L1 resolver contract only sees fills on the target rollup after the finalization period is over. That each challenged claim can be L1 resolved is a hard requirement. Otherwise, a challenge could be won by placing enough stake in the challenge. This would limit the set of challengers which are able to participate in the challenge game.
 
-Additionally, the challengePeriod must include a time buffer after the finalization of the target roll up happened. It avoids race conditions . The rationale for choosing `c` can be derived from `claimPeriod`.
+Additionally, the challengePeriod must include a time buffer after the finalization of the target rollup happened. It avoids race conditions . The rationale for choosing `c` can be derived from `claimPeriod`.
 
 #### Proposed Values
 `finalization[l2b] = 7 days for all l2bs`
@@ -80,7 +80,7 @@ Additionally, the challengePeriod must include a time buffer after the finalizat
 #### Rationales
 To decide on the value we can refer to the same rationales as for `claimPeriod`. Note that the calculation for the new finalization of the current challenge is calculated as such
 `X = max(current challenge end, time.now() + challengePeriodExtension)`
-This is necessary to ensure that there is at least `challengePeriodExtension` for the participant to react but it might be possible that there is even more time left. This comes from the initial `challengePeriod` value which depends on the finalization period of the target roll up.
+This is necessary to ensure that there is at least `challengePeriodExtension` for the participant to react but it might be possible that there is even more time left. This comes from the initial `challengePeriod` value which depends on the finalization period of the target rollup.
 
 #### Proposed Value
 `challengePeriod = claimPeriod = 1 Day`
