@@ -1,4 +1,4 @@
-Here you will find important protocol parameters and rationales about the chosen values.
+Here you will find important protocol parameters and the rationale about the chosen values.
 
 Last Update: 07/Feb/2022
 
@@ -19,7 +19,7 @@ maxValidityPeriod = 52 weeks
 The parameter `claimStake` describes the amount of funds denominated in ETH that a claimer has to stake upon each request. For each claim the claimer must send the claimStake. In case of misbehavior, which is not having fulfilled the claim as stated, the claimer risks to lose his stake.
 If following the protocol, an honest claimer will always be able to withdraw at least the stake after the claim expired.
 
-#### Rationales
+#### Rationale
 `X = k * avg_gp_l2a * [max(gas cost of a challenge, gas cost of claim) + gas cost withdraw]`
 
 ```
@@ -47,7 +47,7 @@ Current proposed values are
 ### claimPeriod
 `claimPeriod` defines the period until a claim is considered to be finalized and cannot be challenged anymore. If not challenged, an expired claim entitles the claimer to withdraw the funds from the underlying request. The amount can only be withdrawn once. Note, that it is technically possible that there are multiple valid claims by different claimers. This case would only happen if false claims are not challenged which comes from protocol violation.
 
-#### Rationales
+#### Rationale
 
 The minimum claim period must ensure that at least one honest challenger is able to challenge a false claim before it expires. Practical influencing factors also include experienced downtimes of existing rollups. Experienced downtimes were as high as 17 hours.
 
@@ -59,7 +59,7 @@ As described above, a higher claim period increases the opportunity costs for ho
 ### challengePeriod
 The challengePeriod describes the minimum time a challenge game is open. This value depends on the finalization parameter of the target rollup and thus may differ for each rollup instance. The challenge game might be open longer than the challenge period defines. 
 
-#### Rationales
+#### Rationale
 
 `X = finalization[l2b] + c`
 
@@ -77,8 +77,8 @@ Additionally, the challengePeriod must include a time buffer after the finalizat
 ### challengePeriodExtension
 `challengePeriodExtension` defines the value for which the challenge period should be extended after an event (challenge or counter challenge) happened. Each opponent should always have the time to react in the challenge game, thus there must be enough time left for him to do so.
 
-#### Rationales
-To decide on the value we can refer to the same rationales as for `claimPeriod`. Note that the calculation for the new finalization of the current challenge is calculated as such
+#### Rationale
+To decide on the value we can refer to the same rationale as for `claimPeriod`. Note that the calculation for the new finalization of the current challenge is calculated as such
 `X = max(current challenge end, time.now() + challengePeriodExtension)`
 This is necessary to ensure that there is at least `challengePeriodExtension` for the participant to react but it might be possible that there is even more time left. This comes from the initial `challengePeriod` value which depends on the finalization period of the target rollup.
 
@@ -90,7 +90,7 @@ This is necessary to ensure that there is at least `challengePeriodExtension` fo
 ### Expiration time
 Each request will have an expiration time set after which if not claimed the user is able to withdraw the funds back. This mechanism ensures that no funds will be locked forever if none wants or is able to fill the request.
 
-#### Rationales
+#### Rationale
 In order to prevent (accidental) misbehavior by the user, we can restrict expiration times by lower and upper boundaries. Each LP has to decide within its own strategy how to react on certain expiration times.
 While setting a very low expiration time most likely leads to not being fulfilled by any LP, an upper boundary ensures that funds can be withdrawn eventually.
 With the current setup of fixed fees and a race between LPs we introduce a safety net for LPs to ensure that there is enough time to register a claim of a filled request **before** it expires.
