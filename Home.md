@@ -7,6 +7,7 @@ Welcome to the Beamer wiki!
 - Update the token matcher file
 - Update the faucet token list
 - Deploy new agents, frontend, faucet
+- Fund agent's address with test tokens on source and target chain
 
 
 ## Tokens
