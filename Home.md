@@ -1,8 +1,13 @@
 Welcome to the raisync wiki!
 
-# Resources
+# Making deployments
 
-[The Raisync hackmd text](https://hackmd.io/ngIZd2frTSaDBPYePfopLA?both)
+- Deploy the contracts
+- Update the frontend config file
+- Update the token matcher file
+- Update the faucet token list
+- Deploy new agents, frontend, faucet
+
 
 ## Tokens
 
