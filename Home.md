@@ -1,4 +1,4 @@
-Welcome to the raisync wiki!
+Welcome to the Beamer wiki!
 
 # Making deployments
 
